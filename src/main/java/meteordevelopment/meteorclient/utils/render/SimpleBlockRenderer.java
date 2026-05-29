@@ -48,7 +48,7 @@ public abstract class SimpleBlockRenderer {
         NoopOutlineVertexConsumerProvider.INSTANCE,
         NoopImmediateVertexConsumerProvider.INSTANCE,
         mc.font,
-        mc.gameRenderer.getGameRenderState()
+        mc.gameRenderer.gameRenderState()
     );
 
     private SimpleBlockRenderer() {
@@ -64,8 +64,8 @@ public abstract class SimpleBlockRenderer {
             SimpleBlockRenderer.provider = vertexConsumerProvider;
 
             BlockEntityRenderState state = renderer.createRenderState();
-            renderer.extractRenderState(blockEntity, state, tickDelta, mc.gameRenderer.getMainCamera().position(), null);
-            renderer.submit(state, MATRICES, renderCommandQueue, mc.gameRenderer.getGameRenderState().levelRenderState.cameraRenderState);
+            renderer.extractRenderState(blockEntity, state, tickDelta, mc.gameRenderer.mainCamera().position(), null);
+            renderer.submit(state, MATRICES, renderCommandQueue, mc.gameRenderer.gameRenderState().levelRenderState.cameraRenderState);
 
             renderDispatcher.renderAllFeatures();
             renderCommandQueue.endFrame();
